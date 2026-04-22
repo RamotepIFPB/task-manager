@@ -1,0 +1,13 @@
+<div>
+  <h2 class="font-semibold mb-2">{{ title }}</h2>
+
+  <div class="space-y-3">
+    <app-task-card
+      *ngFor="let t of tasks"
+      [task]="t"
+      [onEdit]="onEdit"
+      [onDelete]="onDelete"
+      [onMove]="onMove">
+    </app-task-card>
+  </div>
+</div>

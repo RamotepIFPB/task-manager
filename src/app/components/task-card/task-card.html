@@ -1,0 +1,38 @@
+<div class="p-3 border rounded bg-white shadow-sm">
+
+  <div class="flex justify-between items-start">
+    <div>
+      <b>{{ task.title }}</b>
+      <p class="text-xs text-gray-500">
+        {{ task.due }} • {{ getLevelLabel(task.level) }}
+      </p>
+    </div>
+
+    <div class="space-x-2">
+      <button (click)="onEdit(task)" class="text-xs text-blue-500">Editar</button>
+      <button (click)="onDelete(task.id)" class="text-xs text-red-500">Excluir</button>
+    </div>
+  </div>
+
+  <p class="mt-2 text-sm text-gray-600">{{ task.desc }}</p>
+
+  <div class="mt-2 space-x-2">
+
+    <button *ngIf="task.status !== 'todo'" 
+      (click)="onMove(task.id, 'todo')" class="text-sm">
+      ←
+    </button>
+
+    <button *ngIf="task.status !== 'doing'" 
+      (click)="onMove(task.id, 'doing')" class="text-sm">
+      ↔
+    </button>
+
+    <button *ngIf="task.status !== 'done'" 
+      (click)="onMove(task.id, 'done')" class="text-sm">
+      ✔
+    </button>
+
+  </div>
+
+</div>

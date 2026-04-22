@@ -1,0 +1,106 @@
+<div class="max-w-6xl mx-auto p-6">
+
+  <!-- HEADER -->
+  <header class="mb-6">
+    <h1 class="text-3xl font-bold text-slate-800">
+      Gerenciador de Tarefas - Estudos
+    </h1>
+    <p class="text-slate-600 mt-1">
+      Cards em 3 colunas: Para fazer, Em andamento, Concluídas.
+    </p>
+  </header>
+
+  <!-- TOP BAR -->
+  <div class="mb-6 flex items-center justify-between">
+    <p class="text-slate-600">
+      Adicione novas tarefas pelo botão <b>+</b>.
+    </p>
+
+    <button (click)="openModal()"
+      class="w-10 h-10 rounded-full bg-indigo-600 text-white text-2xl hover:bg-indigo-700">
+      +
+    </button>
+  </div>
+
+  <!-- MODAL -->
+  <div *ngIf="showModal" class="fixed inset-0 flex items-center justify-center z-40">
+    
+    <div class="absolute inset-0 bg-black/40" (click)="closeModal()"></div>
+
+    <div class="bg-white rounded-lg shadow-lg w-full max-w-2xl p-6 z-50">
+      
+      <div class="flex justify-between mb-4">
+        <h3 class="text-lg font-semibold">
+          {{ editingId ? 'Editar tarefa' : 'Nova tarefa' }}
+        </h3>
+        <button (click)="closeModal()">✕</button>
+      </div>
+
+      <form (ngSubmit)="saveTask()" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+
+        <div>
+          <label class="text-sm">Título</label>
+          <input [(ngModel)]="form.title" name="title" required
+            class="w-full p-2 border rounded">
+        </div>
+
+        <div>
+          <label class="text-sm">Data término</label>
+          <input [(ngModel)]="form.due" name="due" type="date" required
+            class="w-full p-2 border rounded">
+        </div>
+
+        <div>
+          <label class="text-sm">Nível</label>
+          <select [(ngModel)]="form.level" name="level"
+            class="w-full p-2 border rounded">
+            <option value="low">Baixo</option>
+            <option value="medium">Médio</option>
+            <option value="high">Alto</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-3">
+          <label class="text-sm">Descrição</label>
+          <textarea [(ngModel)]="form.desc" name="desc"
+            class="w-full p-2 border rounded"></textarea>
+        </div>
+
+        <div class="md:col-span-3 text-right">
+          <button type="submit"
+            class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">
+            Salvar tarefa
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- COLUNAS -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+    <app-task-column
+    title="Para fazer"
+    [tasks]="getTasks('todo')"
+    [onEdit]="editTask.bind(this)"
+    [onDelete]="deleteTask.bind(this)"
+    [onMove]="moveTask.bind(this)">
+  </app-task-column>
+
+  <app-task-column
+    title="Em andamento"
+    [tasks]="getTasks('doing')"
+    [onEdit]="editTask.bind(this)"
+    [onDelete]="deleteTask.bind(this)"
+    [onMove]="moveTask.bind(this)">
+  </app-task-column>
+
+  <app-task-column
+    title="Concluídas"
+    [tasks]="getTasks('done')"
+    [onEdit]="editTask.bind(this)"
+    [onDelete]="deleteTask.bind(this)"
+    [onMove]="moveTask.bind(this)">
+  </app-task-column>
+</div>
